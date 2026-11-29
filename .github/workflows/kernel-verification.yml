@@ -1,0 +1,32 @@
+name: Publication kernel verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: EuclideanVR
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        run: lake exe cache get
+      - name: Fresh project build
+        run: lake build
+      - name: Audit declarations
+        run: |
+          lake env lean AxiomAudit.lean > integrated-axioms.log 2>&1
+          python3 scripts/audit_integrated.py integrated-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-axiom-audit
+          path: EuclideanVR/integrated-axioms.log
