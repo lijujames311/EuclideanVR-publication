@@ -1,0 +1,128 @@
+import GraphFormalizations
+
+#check EuclideanVR.exists_euclidean_points_with_threshold
+#check EuclideanVR.squared_distance_threshold_max_margin
+#check EuclideanVR.unit_norm_path_three_margin_counterexample
+#check EuclideanVR.graphSpecificScale_ge_conservative
+#check EuclideanVR.smallestAdjacencyEigenvalue_gt_neg_card
+#check EuclideanVR.graphSpecificScale_gt_conservative_of_negative_smallestEigenvalue
+#check EuclideanVR.exists_euclidean_points_with_graphSpecific_threshold
+#check EuclideanVR.graphSpecific_squared_distance_threshold_max_margin
+#check InertiaBound.cvetkovic_inertiaBound
+#check InfiniteEuclideanVR.exists_bounded_degree_euclidean_representation
+#check InfiniteEuclideanVR.graphPoint_unit_norm
+#check InfiniteEuclideanVR.graphPoint_squared_distance
+#check InfiniteEuclideanVR.graphPoint_threshold_iff_adj
+#check InfiniteEuclideanVR.bounded_degree_squared_distance_threshold_max_margin
+
+#print axioms EuclideanVR.exists_euclidean_points_with_threshold
+#print axioms EuclideanVR.squared_distance_threshold_max_margin
+#print axioms EuclideanVR.unit_norm_path_three_margin_counterexample
+#print axioms EuclideanVR.graphSpecificScale_ge_conservative
+#print axioms EuclideanVR.smallestAdjacencyEigenvalue_gt_neg_card
+#print axioms EuclideanVR.graphSpecificScale_gt_conservative_of_negative_smallestEigenvalue
+#print axioms EuclideanVR.exists_euclidean_points_with_graphSpecific_threshold
+#print axioms EuclideanVR.graphSpecific_squared_distance_threshold_max_margin
+#print axioms InertiaBound.cvetkovic_inertiaBound
+#print axioms InfiniteEuclideanVR.exists_bounded_degree_euclidean_representation
+#print axioms InfiniteEuclideanVR.graphPoint_unit_norm
+#print axioms InfiniteEuclideanVR.graphPoint_squared_distance
+#print axioms InfiniteEuclideanVR.graphPoint_threshold_iff_adj
+#print axioms InfiniteEuclideanVR.bounded_degree_squared_distance_threshold_max_margin
+
+#print axioms EuclideanVR.Research.signed_edge_coordinates
+#print axioms EuclideanVR.Research.signed_edge_energy
+#print axioms EuclideanVR.Research.private_coordinate
+#print axioms EuclideanVR.Research.variable_degree_budget
+#print axioms EuclideanVR.Research.support_cauchy
+#print axioms EuclideanVR.Research.factor_width_energy
+#print axioms EuclideanVR.Research.linear_support_lower_bound
+#print axioms EuclideanVR.Research.finite_hypergraph_gram
+#print axioms EuclideanVR.Research.finite_psd_gram
+#print axioms EuclideanVR.Research.negative_energy_excludes_features
+#print axioms EuclideanVR.Research.hodgeDirac_symmetric
+#print axioms EuclideanVR.Research.hodgeDirac_square
+#print axioms EuclideanVR.Research.cayley_hodge_scalar
+#print axioms MacMahonHecke.HilbertPolya.two_point_nonnegative_iff
+#print axioms MacMahonHecke.HilbertPolya.two_point_negative_witness
+#print axioms MacMahonHecke.HilbertPolya.centered_moment_bound
+#print axioms MacMahonHecke.HilbertPolya.nineteen_error
+#print axioms MacMahonHecke.HilbertPolya.exclusion_threshold
+#print axioms MacMahonHecke.HilbertPolya.cayley_inside_disk_iff
+#print axioms MacMahonHecke.HilbertPolya.cayley_boundary_iff
+#print axioms MacMahonHecke.HilbertPolya.schur_positive
+#print axioms MacMahonHecke.HilbertPolya.schur_negative
+#print axioms MacMahonHecke.HilbertPolya.recurrence_forward
+#print axioms MacMahonHecke.HilbertPolya.recurrence_reverse
+#print axioms MacMahonHecke.HilbertPolya.recurrence_bounded_iff
+#print axioms MacMahonHecke.HilbertPolya.pole_exceeds_bound
+
+#print axioms EuclideanVR.Research.shifted_arithmetic_margin
+#print axioms EuclideanVR.Research.negative_prime_mean
+#print axioms EuclideanVR.Research.local_pole_spike
+
+#print axioms EuclideanVR.Research.euclideanDirac_symmetric
+#print axioms EuclideanVR.Research.euclideanDirac_square
+#print axioms EuclideanVR.Research.signedAdjoint_involution
+#print axioms EuclideanVR.Research.signedAdjoint_nilpotent
+#print axioms EuclideanVR.Research.signedDirac_selfadjoint
+#print axioms EuclideanVR.Research.signedDirac_square
+
+#print axioms EuclideanVR.Research.reflection_pair_diagonal
+#print axioms EuclideanVR.Research.reflection_pair_positive_negative
+#print axioms EuclideanVR.Research.reciprocal_pair_negative_two_point
+#print axioms EuclideanVR.Research.coordinate_transpose_adjoint
+#print axioms EuclideanVR.Research.coordinate_compose
+#print axioms EuclideanVR.Research.coordinate_add
+#print axioms EuclideanVR.Research.hodge_energy_identity
+#print axioms EuclideanVR.Research.hodge_energy_nonnegative
+#print axioms EuclideanVR.Research.hodge_energy_zero_iff
+#print axioms EuclideanVR.Research.signed_hodge_negative_control
+
+#print axioms EuclideanVR.Research.complexDirac_hermitian
+#print axioms EuclideanVR.Research.complexDirac_square
+#print axioms EuclideanVR.Research.cayley_radial_comparison
+#print axioms EuclideanVR.Research.complex_cayley_weight
+#print axioms EuclideanVR.Research.complex_cayley_reciprocal
+
+#print axioms EuclideanVR.Research.centered_reflection_zero_iff
+#print axioms EuclideanVR.Research.cayley_pole_split
+#print axioms EuclideanVR.Research.cayley_pole_geometric
+#print axioms EuclideanVR.Research.cayley_pole_coeff_factor
+#print axioms EuclideanVR.Research.moment_term_norm_summable
+#print axioms EuclideanVR.Research.reflected_form_hermitian
+#print axioms EuclideanVR.Research.reflected_moment_point
+#print axioms EuclideanVR.Research.finite_reflected_gram_toeplitz
+#print axioms EuclideanVR.Research.infinite_reflected_gram_toeplitz
+#print axioms EuclideanVR.Research.reflected_multiplier_adjoint
+
+#print axioms EuclideanVR.Research.exterior_sign_square
+#print axioms EuclideanVR.Research.exterior_inversions_complement
+#print axioms EuclideanVR.Research.exterior_sign_complement
+#print axioms EuclideanVR.Research.exteriorDegreeComplement
+#print axioms EuclideanVR.Research.signedCoordinateDual
+#print axioms EuclideanVR.Research.signed_coordinate_dual_pair
+#print axioms EuclideanVR.Research.exteriorDegreeStar
+#print axioms EuclideanVR.Research.exterior_degree_star_pair
+#print axioms EuclideanVR.Research.exterior_star_double
+#print axioms EuclideanVR.Research.dual_laplacian_intertwining
+#print axioms EuclideanVR.Research.dual_eigenvector_iff
+#print axioms EuclideanVR.Research.dual_harmonic_iff
+
+#print axioms EuclideanVR.Research.synthetic_pair_reflection
+#print axioms EuclideanVR.Research.synthetic_pair_roots
+#print axioms EuclideanVR.Research.synthetic_pair_moments
+#print axioms EuclideanVR.Research.synthetic_pair_negative
+#print axioms EuclideanVR.Research.synthetic_pair_negative_strict
+#print axioms EuclideanVR.Research.synthetic_augmented_reflection
+#print axioms EuclideanVR.Research.synthetic_augmented_has_offline_root
+#print axioms EuclideanVR.Research.synthetic_augmented_two_positive
+#print axioms EuclideanVR.Research.synthetic_augmented_four_energy
+#print axioms EuclideanVR.Research.synthetic_augmented_four_negative
+#print axioms EuclideanVR.Research.radius_budget_seven_tenths
+#print axioms EuclideanVR.Research.finite_laguerre_evaluation
+#print axioms EuclideanVR.Research.finite_geometric_energy
+#print axioms EuclideanVR.Research.laguerre_limit_evaluation
+#print axioms EuclideanVR.Research.laguerre_radius_nonzero
+#print axioms EuclideanVR.Research.laguerre_radius_from_partial_sums
+#print axioms EuclideanVR.Research.zeta_cayley_radius_conditional

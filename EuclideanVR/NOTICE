@@ -1,0 +1,8 @@
+Component and dependency notice for the standalone Lean 4.34 package.
+
+EuclideanVR.lean and InertiaBound.lean are copyright (c) 2026 Liju James (ORCID
+0009-0000-2122-305X) and licensed under AGPL-3.0-or-later; see LICENSE. Mathlib is pinned to
+v4.34.0 in lakefile.toml and its own source/license notices apply to Mathlib and its pinned
+transitive dependencies. This package does not include or import the separate upstream
+DirichletTheta/GRH checkout. Review dependency licenses and preserve their notices before
+redistribution.
