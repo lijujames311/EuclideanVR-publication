@@ -1,0 +1,9 @@
+EuclideanVR v1.0.0 — publication review package
+
+1. Read manuscript.pdf. This is the PDF from the successful GitHub publication build, not the older tracked repository PDF.
+2. For the Zenodo preprint record, use manuscript.pdf and the metadata in ZENODO_METADATA.json.
+3. For a separate Zenodo software record, use the EuclideanVR/ folder and RELEASE_PUBLICATION.md. Link the two records after DOIs are assigned.
+4. Use the same manuscript PDF on Academia.edu after author approval.
+5. SHA256SUMS verifies every file in this package. The EuclideanVR/ folder is the audited Lean source, as plain files; no companion source is included.
+
+Status: publication candidate, not a published release. No DOI assigned. RH and GRH remain unresolved. The source was verified in GitHub CI, not rebuilt locally for this package. Final author review and publication clearance remain necessary.

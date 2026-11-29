@@ -1,0 +1,22 @@
+{
+  "creators": [
+    {
+      "affiliation": "Jameson Machining Inc.",
+      "name": "James, Liju",
+      "orcid": "0009-0000-2122-305X"
+    }
+  ],
+  "description": "Euclidean graph realizations, signed arithmetic moment geometry, exact synthetic positivity obstructions and conditional zeta zero-free regions, with 103 audited Lean declarations. RH and GRH remain unresolved.",
+  "keywords": [
+    "Euclidean realizations",
+    "Lean 4",
+    "Generalized Riemann Hypothesis",
+    "Krein–Hodge duality",
+    "spectral geometry"
+  ],
+  "publication_type": "preprint",
+  "subtitle": "Hecke Arithmetic, Krein–Hodge Duality, Hilbert–Pólya-Type Spectral Operators and Conditional Zeta Zero-Free Regions in Lean 4",
+  "title": "Euclidean Realizations and the Generalized Riemann Hypothesis: An Exact Falsification of Geometric Positivity Criteria",
+  "upload_type": "publication",
+  "version": "1.0.0"
+}

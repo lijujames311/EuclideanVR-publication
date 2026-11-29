@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xurl,hyperref,microtype}
+\geometry{margin=27mm}
+\hypersetup{hidelinks,pdftitle={Euclidean Realizations and the Generalized Riemann Hypothesis: An Exact Falsification of Geometric Positivity Criteria},pdfauthor={Liju James}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\audit}{\textsc{Kernel-audited}}
+\newcommand{\analytic}{\textsc{Analytic argument}}
+\title{\bfseries Euclidean Realizations and the Generalized Riemann Hypothesis: An Exact Falsification of Geometric Positivity Criteria\\[5pt]\large Hecke Arithmetic, Krein--Hodge Duality, Hilbert--P\'olya-Type Spectral Operators and Conditional Zeta Zero-Free Regions in Lean 4}
+\author{Liju James\\Jameson Machining Inc., Ontario, Canada\\\href{https://orcid.org/0009-0000-2122-305X}{ORCID: 0009-0000-2122-305X}}
+\date{28 November 2026 \\ \small Preprint and formalization report --- release v1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop a Lean 4 framework linking Euclidean graph representations, spectral inertia, finite Hodge--Dirac algebra and signed arithmetic moment models. For finite nonempty simple graphs, the Gram matrices $I+A/(2n)$ and an eigenvalue-aware variant realize adjacency through exact squared-distance thresholds; a bounded-degree construction extends the result to arbitrary vertex types in real $\ell^2$. The classical Cvetkovi\'c inertia bound is formalized. A separately audited companion gives conditional prime-side Hecke polynomial independence. The research extension verifies finite signed and positive Gram identities, exterior-coordinate Hodge duality, reflected moment identities and explicit synthetic obstructions to arithmetic positivity. In particular, an exact reflection-symmetric polynomial has off-center zeros and a positive two-dimensional Toeplitz section but a negative four-dimensional section. A separate conditional theorem transfers a Laguerre coefficient-energy bound to a zero-free Cayley disk for the Riemann zeta function. The analytic inputs to that theorem are derived on paper, not certified in Lean. At the fixed source revision, two successful CI runs built the project and audited 103 named declarations, with no admitted-proof or unexpected axiom dependencies. These results delimit, rather than resolve, the Riemann and generalized Riemann hypotheses. No claim of mathematical priority is made. The falsification concerns a geometric sufficiency principle on synthetic completions, not the generalized Riemann hypothesis itself.
+\end{abstract}
+\noindent\textbf{Keywords:} formal verification; Euclidean graph representations; inertia; Hodge--Dirac operators; Krein spaces; Toeplitz moments; Laguerre polynomials; Hecke eigenvalues; zeta functions; generalized Riemann hypothesis; falsification.\\
+\textbf{MSC 2020 (suggested):} 05C50, 03B35, 47B50, 11M26, 11M06.
+
+\section{Introduction and verification boundary}
+The primes enter this story as frequencies, not merely as a list of integers. In the half-plane of absolute convergence, the Euler product gives $-\zeta'(s)/\zeta(s)=\sum_{n\ge2}\Lambda(n)n^{-s}$. At $s=\sigma+it$, each prime power $n=p^k$ contributes a damped oscillation with frequency $k\log p$ and weight $(\log p)p^{-k\sigma}$. The question is whether such arithmetic data can produce an independently positive spectral geometry. The constructions below show how to express this question in Gram forms, how reflection creates a signed spectral sector, and why the missing positivity cannot be inferred from symmetry alone.
+
+The central question is when a prescribed symmetric form can be realized in ordinary Euclidean geometry. A positive Gram form supports a Hilbert-space realization; an indefinite form may instead require a signed metric. This distinction is decisive in arithmetic models: reflection symmetry is not a positivity theorem. The project combines graph representation and inertia arguments with finite algebraic certificates and explicit negative controls in Lean 4 and Mathlib \cite{lean,mathlib}. Classical antecedents include Roy's two-distance graph representations \cite{roy}, the inertia bound \cite{cvet}, and positivity criteria for $L$-functions \cite{lag99,lag07}. The contribution is the documented Lean development and its particular combination of exact constructions and falsification controls, not a claim that the underlying classical results are new.
+
+Two evidence levels are used throughout: \audit\ means that the named Lean declarations at the pinned revision passed compilation and dependency checks; \analytic\ means a conventional mathematical derivation whose complete formalization is outside this audit. A theorem with explicit hypotheses is not a proof of its hypotheses. Synthetic polynomials are not actual Dirichlet $L$-functions.
+
+\section{Euclidean realization and graph inertia}
+\begin{theorem}[Finite graph realization; \audit]
+Let $G=(V,E)$ be a finite nonempty simple graph, $n=|V|$, with real adjacency matrix $A$. There are unit vectors $p_v\in\R^n$ with Gram matrix $K=I+A/(2n)$. For distinct vertices,
+\[
+\|p_u-p_v\|^2=\begin{cases}2-1/n&u\sim v,\\2&u\not\sim v.\end{cases}
+\]
+The map is injective and adjacency is equivalent to squared distance below $2-1/(2n)$.
+\end{theorem}
+The quadratic form of $A$ satisfies $x^TAx\ge -n\|x\|^2$, so $K\succeq I/2$. A positive Gram factorization yields the unit vectors and the distance identity $\|p_u-p_v\|^2=2-2K_{uv}$. The eigenvalue-aware scale $c_G=1/(2|\lambda_{\min}(A)|)$ if $\lambda_{\min}(A)<0$, and $1/(2n)$ otherwise, gives the same construction with edge distance $2-2c_G$ and midpoint threshold $2-c_G$. The scale is at least $1/(2n)$ and strictly larger in the negative-eigenvalue case. The two prescribed squared distances $a<b$ have a unique max-margin threshold $(a+b)/2$, with margin $(b-a)/2$. This does not optimize over all embeddings: the unit vectors $(1,0),(0,1),(-1,0)$ represent $P_3$ with margin $1$, rather than $1/6$ for the universal construction.
+
+\begin{theorem}[Bounded-degree infinite graphs; \audit]
+Let a simple graph have decidable equality and adjacency, finite neighborhoods, and degree at most $D\in\mathbb N$. There is a unit-norm representation in real $\ell^2(V\times V)$ with squared distances $2-2/(D+1)$ on edges and $2$ on distinct nonedges. Its exact midpoint threshold is $2-1/(D+1)$. Neither finiteness nor countability of $V$ is required.
+\end{theorem}
+The construction uses ordered edge coordinates and a private diagonal coordinate for each vertex, with common normalization. Local finiteness makes the supporting sums finite; the uniform degree bound controls their norms. It makes no assertion for unbounded-degree graphs.
+
+\begin{theorem}[Cvetkovi\'c inertia bound; \audit]
+If $n_+,n_-,n_0$ count the positive, negative and zero eigenvalues of $A$ with multiplicity, every independent set $S$ satisfies
+\[|S|\le n_0+\min(n_+,n_-).\]
+\end{theorem}
+The subspace supported on $S$ is totally isotropic for the adjacency form. Orthogonal eigenspace decomposition and the inertia dimension argument applied to both $A$ and $-A$ give the two bounds. See \path{EuclideanVR.lean}, \path{InfiniteEuclideanVR.lean} and \path{InertiaBound.lean} for the formal interfaces.
+
+\section{The rhythm of primes: Hecke modes and polynomial independence}
+For a normalized holomorphic Hecke eigenform of weight $k$ and level one with Fourier coefficients $a(n)$, the classical Hecke relation is
+\[
+a(p)a(n)=a(pn)+p^{k-1}a(n/p),
+\]
+where the last term is zero unless $p\mid n$. Thus the prime powers are not independent notes: after normalization, $\lambda(p^{j+1})=\lambda(p)\lambda(p^j)-\lambda(p^{j-1})$ for $j\ge1$, with $\lambda(1)=1$ and $\lambda(n)=a(n)n^{-(k-1)/2}$. These classical identities motivate, but are not established by, the abstract Lean interfaces here.
+
+The companion development takes $\tau$ and $\tau_{16}$ as real coefficient sequences intended to represent $\Delta$ and $\Delta E_4$. For $t_p=\sqrt p$ write $u(p)=\tau(p)/t_p^{11}$ and $v(p)=\tau_{16}(p)/t_p^{15}$. The interface \path{HeckeInputs} assumes the bounds $|u|,|v|\le2$, divergence of $S(X)=\sum_{p<X}1/p$, and a uniform entrywise bound
+\[
+\left|\sum_{p<X}\frac{u_i(p)u_j(p)}p-\delta_{ij}S(X)\right|\le E,
+\quad (u_1,u_2)=(u,v).
+\]
+In this interface these are explicit hypotheses, not formally discharged Deligne or Rankin--Selberg theorems. For a finite family of modes, the corresponding weighted Gram form is
+\[
+Q_X(b)=\sum_{p<X}\frac{|\sum_j b_j u_j(p)|^2}{p}.
+\]
+The entrywise estimate gives $|Q_X(b)-S(X)\|b\|_2^2|\le E(\sum_j|b_j|)^2$. Subtracting a fixed prefix and normalizing by the diverging tail mass shows that a nonzero coefficient vector cannot have its linear combination uniformly tending to zero along large primes. This is the formal persistence reduction.
+
+\begin{theorem}[Conditional Hecke polynomial independence; companion kernel audit]
+Under \path{HeckeInputs}, if real polynomials $A,B,C$ satisfy
+\[
+A(p)+B(p)\tau(p)+C(p)\tau_{16}(p)=0
+\quad\text{for every prime }p,
+\]
+then $A=B=C=0$.
+\end{theorem}
+The proof separates even powers of $t_p$ from the odd shifted powers $t_p^{11}$ and $t_p^{15}$. Dividing by the highest occupied degree forces its leading combination to vanish asymptotically; persistence, or a nonzero constant term, contradicts that conclusion. Repeating the argument removes every coefficient. The companion theorem \path{family_independence_of_prime_moments} extends this reduction to a finite family with odd normalization exponents, bounded modes and the stated prime moments. The conditional MacMahon level-eight gap \path{level8_gap} also requires an all-prime polynomial cusp decomposition with nonzero top coefficient; it is not inferred from finite fitting.
+
+These results give a distinct prime-side Gram geometry. They neither identify this form with the zero-side Toeplitz form nor construct an arithmetic Hilbert--P\'olya operator. The exact bridge between the two forms is an independent research problem. The companion revision \path{64e756dde1bead76ea8eac3c76160e3c43910207} in \path{lijujames311/fantastic-octo-barnacle}, using Lean/Mathlib 4.19.0, passed staged CI run \href{https://github.com/lijujames311/fantastic-octo-barnacle/actions/runs/46198971112}{13}. Its log reports 23 distinct named axiom-audit entries with standard dependencies only, including 13 scalar results also ported to EuclideanVR. These are separate audits, not additive independent discoveries. The concrete modular-form sequences and their analytic inputs are not identified in Lean by this interface.
+
+\section{Finite Gram, Hodge and duality certificates}
+A real matrix $B$ yields the Gram matrix $BB^T$. Conversely a finite real positive semidefinite matrix admits a Euclidean Gram realization; a strictly negative quadratic value excludes a positive sum-of-squares representation. The verified weighted-coordinate construction uses $a^2=b^2=|w|$ and $ab=w$. In the factor-width estimate, suppose each column of $B$ has support of size at most $r$ and each row has squared norm $c$. Cauchy--Schwarz gives
+\[\sum_e\Big(\sum_i B_{ie}x_i\Big)^2\le rc\sum_i x_i^2.\]
+These are algebraic statements, not independent positivity of an arithmetic matrix.
+
+For a finite differential $d$ with $d^2=0$, $D=d+d^*$ satisfies $D^2=dd^*+d^*d$ and the ordinary Hodge energy is nonnegative. For real matrices the adjoint is transpose; for complex matrices it is conjugate transpose. The block Dirac matrix associated with $B$ satisfies
+\[\begin{pmatrix}0&B\\B^T&0\end{pmatrix}^{\!2}=\begin{pmatrix}BB^T&0\\0&B^TB\end{pmatrix}.\]
+An involutive symmetric metric $J$ instead defines $d^\sharp=Jd^TJ$. The signed Dirac $d+d^\sharp$ is self-adjoint for this metric but its square need not be positive. For $J=\operatorname{diag}(1,-1)$ and $d=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ the square is $-I$. Thus signed self-adjointness cannot substitute for Hilbert positivity.
+
+In the exterior-coordinate model, $k$-indices are $k$-element subsets of $\{1,\ldots,n\}$. Complementation with the orientation sign $(-1)^{\#\{(i,j):i\in S,j\notin S,j<i\}}$ gives an isometric linear equivalence of degree $k$ and $n-k$, with double-star sign $(-1)^{k(n-k)}$. The audited Laplacian intertwining requires explicit compatibility: if $L=AA^T+B^TB$, $L'=A'A'^T+B'^TB'$ and $UA=B'^TV$, $VA^T=B'U$, $UB^T=A'W$, $WB=A'^TU$, then $UL=L'U$. Under a linear equivalence, eigenvectors and harmonic vectors are transported. The compatibility equations are hypotheses, not consequences of nilpotence alone. No arithmetic Hodge complex with these hypotheses is asserted to exist independently.
+
+\section{Reflected moments and the negative sector}
+Let $X$ be a nonzero entire function of order at most one, with zeros in a bounded real strip about a real center $c$, satisfying $X(s)=\epsilon\overline{X(2c-\bar s)}$, $|\epsilon|=1$. These are assumptions on the completion; poles and extraneous zeros must be accounted for separately. For a zero $\rho$ of multiplicity $m_\rho$, choose $a$ strictly larger than the strip half-width and set
+\[
+q=\rho-c,\qquad z_\rho=\frac{q+a}{q-a},\qquad A_\rho=\frac{a m_\rho}{a^2-q^2}.
+\]
+Reflection $R\rho=2c-\bar\rho$ sends $z$ to $1/\bar z$ and $A$ to $\bar A$. Fixed points have $|z|=1$ and $A>0$. The source certifies algebraic reflection, Cayley-pole and Hermitian/Toeplitz identities under their explicit premises. For summable weights and bounded $z$, the source also verifies absolute summability of each moment term. The infinite \texttt{tsum} identity is not, on its own, a convergence assertion.
+
+\paragraph{Analytic extension (not fully kernel-audited).}
+The order-one Hadamard product gives a locally convergent regularized logarithmic derivative. At $s=c+a(1+w)/(1-w)$ write $X'(s)/X(s)=\sum_{k\ge0}g_kw^k$ locally. Dividing out a possible central zero and applying reflection gives a purely imaginary regular linear exponent. Consequently $C_0=\operatorname{Re}g_0=\sum A_\rho$, $C_k=g_k/2=\sum A_\rho z_\rho^k$ for $k\ge1$, and $C_{-k}=\bar C_k$. Absolute convergence uses $\sum_{q\ne0}m_\rho/|q|^2<\infty$ and bounded Cayley images. For complex coefficients the negative-index moments must be conjugated, not merely copied.
+
+With $v_k(\rho)=\sqrt{|A_\rho|}z_\rho^k$ in ordinary $\ell^2$, let $(Jf)(\rho)=\bar A_\rho f(R\rho)/|A_\rho|$. This is a self-adjoint unitary involution. With conjugate-linear first argument, $\langle v_i,Jv_j\rangle=C_{j-i}$. Each two-element reflection orbit contributes one negative direction; each fixed point is positive. The only possible accumulation point of the $z$-images is $1$. Polynomial interpolation on a finite exceptional set followed by powers of $(z-1)/(z_0-1)$ approximates individual coordinate vectors in the absolute-weight norm. Density and approximation of any finite family of negative directions give $\sup_N n_-(T_N)$ equal to the number of distinct off-center reflection pairs, with infinity allowed, for $T_N=(C_{j-i})_{0\le i,j<N}$. This full analytic inertia correspondence is a paper argument; the finite identities, not the full infinite proof, are kernel-audited.
+
+The zero-indexed spectral construction is $H_K=M_{-iq}$ on the dense maximal domain $\{f:\sum_\rho |q|^2|f(\rho)|^2<\infty\}$ in the absolute-weight Hilbert space. Equivalently one uses the unweighted $\ell^2$ coordinates of the vectors $v_k$. It is closed and satisfies $H_K^*=JH_KJ$, including equality of domains: reflection preserves $|q|$ and sends $-iq$ to its complex conjugate. The spectrum is precisely the closed set of diagonal entries (discreteness of the zeros prevents finite accumulation). This is a constructed Krein-space spectral realization of Hilbert--P\'olya type; it uses the zeros as its index set, so it is not an independent positive Hilbert-space realization. The finite reflected multiplier adjoint identity is audited in \path{Research/AnalyticSpectralBridge.lean}; the maximal-domain argument is analytic.
+
+For finite $N$, let $B_N x=\sum_{k<N}x_kv_k$. Then $T_N=B_N^*JB_N$ and the signed block Dirac operator on $\mathbb C^N\oplus\ell^2$ is
+\[
+D_N=\begin{pmatrix}0&B_N^*J\\B_N&0\end{pmatrix},
+\quad
+D_N^2=\begin{pmatrix}T_N&0\\0&B_NB_N^*J\end{pmatrix}.
+\]
+It is bounded and self-adjoint for the signed metric $\operatorname{diag}(I,J)$. If instead all Toeplitz sections are positive, the Herglotz representation supplies a positive measure $\mu$ on the unit circle and the unitary multiplier $U=M_z$ on $L^2(\mu)$. Provided $\mu(\{1\})=0$, the real-valued multiplier $H=-ia(U+I)(U-I)^{-1}$ on its maximal domain is self-adjoint. Writing $\Delta=(I-U)^*(I-U)$ yields $H^2=a^2(4\Delta^{-1}-I)$ on the common maximal domain. The measure-positivity premise, atom condition and identification of the spectrum with actual zeros must be justified; none is furnished by finite Hodge algebra alone.
+
+\subsection{The Hilbert--P\'olya target and its reflection-pair obstruction}
+Write a putative nontrivial zero as $\rho=\beta+i\gamma$ and define the spectral parameter
+\[
+\lambda_\rho=-i(\rho-1/2)=\gamma+i(1/2-\beta).
+\]
+It is real precisely when $\beta=1/2$. Reflection sends $\lambda_\rho$ to $\overline{\lambda_\rho}$. The resulting two-dimensional block is
+\[
+H_\rho=\begin{pmatrix}\lambda_\rho&0\\0&\overline{\lambda_\rho}\end{pmatrix},
+\qquad J_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Direct multiplication gives $H_\rho^*J_2=J_2H_\rho$, but $J_2$ has one positive and one negative eigenvalue. In particular, $(1,-1)$ has signed squared length $-2$. If instead a positive-definite Hermitian matrix $M$ made this block self-adjoint, then $H_\rho^*M=MH_\rho$. Evaluating on its first coordinate eigenvector $e_1$ would give
+\[
+(\overline{\lambda_\rho}-\lambda_\rho)e_1^*Me_1=0.
+\]
+Since $e_1^*Me_1>0$, the eigenvalue would have to be real. Thus an off-line pair cannot be made Hilbert-self-adjoint by choosing a positive metric on that same block. This is an elementary necessary-condition argument, not an exclusion of off-line zeros of an actual $L$-function.
+
+The companion Selberg source contains declarations \path{zero_to_real_spectrum} and \path{off_line_pair_no_positive_metric} at revision \path{cb7fb93b2d69d5874a14ca96080ccac19c94fd4b} of \path{lijujames311/fantastic-octo-barnacle}. No successful CI run for that exact revision was located in the publication review; these companion declarations are not counted as part of the 103-declaration EuclideanVR audit.
+
+The independent research target is a densely defined self-adjoint operator on a positive Hilbert space, constructed from arithmetic data rather than from a presumed list of zeros, together with a faithful correspondence to the nontrivial zeros of the relevant completed $L$-function. A real spectrum without the faithful correspondence is insufficient, and the zero-indexed signed multiplier is not an independent construction. Negative \emph{real} eigenvalues are compatible with self-adjointness; it is non-real eigenvalues that obstruct it. The Hecke and Hodge frameworks motivate the search for such an arithmetic operator, but the required operator-domain and spectral-correspondence theorems remain open in this development.
+
+\section{Exact falsification: positivity can conceal off-line zeros}
+\begin{example}[Two-point negative witness; \audit]
+Take $X_0(s)=(s-1/2)^2-1/16$, with zeros $1/4,3/4$, and choose $a=3/2$. Its weights are $24/35$ at each zero and Cayley values $-5/7,-7/5$. Hence
+\[T_2=\begin{pmatrix}48/35&-1776/1225\\-1776/1225&48/35\end{pmatrix},\qquad (1,1)T_2(1,1)^T=-192/1225.\]
+Reflection symmetry and order zero do not force positivity.
+\end{example}
+\begin{example}[Delayed negative witness; \audit]
+Augment the polynomial by $X_1(s)=X_0(s)((s-1/2)^2+9/4)$. The added on-center roots have Cayley images $\pm i$, each with weight $1/3$. For the augmented real moments $c_k$, the two-point energy is
+\[c_0(x^2+y^2)+2c_1xy=\frac{1081}{3675}(x+y)^2+\frac{6409}{3675}(x-y)^2>0\]
+for $(x,y)\ne(0,0)$. But the four-point all-ones energy is exactly
+\[4c_0+6c_1+4c_2+2c_3=-\frac{1051392}{1500625}<0.\]
+\end{example}
+The polynomial still has off-center roots. These are exact algebraic controls in \path{Research/ExactFalsification.lean}; the moments are defined by explicit scalar formulas. No theorem asserting a complete analytic logarithmic-derivative correspondence for every completed $L$-function is imported from these controls.
+
+\begin{proposition}[Arbitrary finite-section obstruction; \analytic]
+For every integer $N\ge1$ there exists a real, reflection-symmetric polynomial with off-center zeros for which $T_N$ is positive definite.
+\end{proposition}
+\begin{proof}
+Fix $a=3/2$, put $q=s-1/2$, and take $\prod_{j=1}^N(q^2+j^2)((q-\delta)^2+(N+1)^2)((q+\delta)^2+(N+1)^2)$. At $\delta=0$ the $N$ distinct on-center images already supply a full-rank Vandermonde evaluation map and positive weights. Thus $T_N$ is strictly positive definite. The two additional double roots may be counted with multiplicity, or as coincident entries; either representation gives the same moments. For sufficiently small $0<\delta<\min(a,1/2)$ the entries vary continuously, so the positive minimum eigenvalue persists while four roots are off-center. This argument is not a claim about actual zeta zeros.
+
+\end{proof}
+
+\paragraph{Historical randomized audit (reported, not independently reproduced).} An earlier project report recorded 64 exact rational-complex synthetic configurations (16 on-line and 48 off-line), zero test failures, and 96 negative-direction witnesses, covering reflection, moment and Gram identities and repeated-zero multiplicities. The original test program, seed and raw outputs are not part of the pinned EuclideanVR source snapshot reviewed here. These figures are historical reported evidence only, not part of the 103-declaration audit or a test of actual $L$-function zeros. The exact two- and four-point controls above are independently kernel-audited at the pinned revision.
+
+
+\section{Arithmetic Laguerre energy and a conditional radius}
+For $\operatorname{Re}s>0$ set $R(s)=(s-1)\zeta(s)/s$ away from $s=1$, and use its removable value $R(1)=1$. Partial summation of the Dirichlet series followed by analytic continuation gives
+\[R(s)=1-(s-1)\int_1^\infty\frac{\{x\}}{x^{s+1}}\,dx.\]
+With $s=(2+w)/(1-w)$ and ordinary Laguerre polynomials $L_n$, set
+\[a_n=\int_0^\infty\{e^t\}e^{-2t}L_n(3t)\,dt.\]
+Their generating function and weighted orthogonality \cite{dlmf} give
+\[R(s(w))=1-(1+2w)\sum_{n\ge0}a_nw^n,\qquad |w|<1.\]
+Indeed, put $x=3t$ and $f(x)=e^{x/3}\{e^{x/3}\}/3$. The coefficients are the inner products with $L_n$ in $L^2(e^{-x}dx)$. The generating series converges in that Hilbert space for $|w|<1$ by orthonormality and geometric summability; its pointwise limit is the classical generating function, hence agrees almost everywhere with the Hilbert limit. Pairing with $f$ justifies the identity without formal termwise integration assumptions.
+
+Bessel's inequality yields
+\[\sum_{n\ge0}|a_n|^2\le\|f\|^2=\frac13\int_1^\infty\frac{\{y\}^2}{y^2}\,dy=\frac{\log(2\pi)-1-\gamma_E}{3}<\frac{87}{1000}.\]
+For the integral, summing over $[k,k+1]$ for $1\le k\le M$ gives $2M+1-H_{M+1}-2M\log(M+1)+2\log(M!)$. Stirling's formula and $H_M-\log M\to\gamma_E$ yield the displayed value. The strict rational budget follows from $\pi<355/113$, $\log(2\pi)<919/500$, and $\gamma_E>577/1000$. For the latter use $\gamma_E>H_{20}-\log20-1/40$ (the trapezoid inequality for $1/x$) and $\log20<2995733/10^6$. The two logarithm bounds follow by comparing the positive exponential Taylor sums through degrees 12 and 16 to $710/113$ and $20$, respectively. The arithmetic identity and energy bound are conventional analytic arguments here, not Lean declarations.
+
+\begin{theorem}[Conditional radius transfer; \audit]
+Let $|w|\le7/10$. Suppose the partial sums of $\sum a_nw^n$ tend to $A$, each partial coefficient energy is at most $87/1000$, and $((s-1)/s)\zeta(s)=1-(1+2w)A$ for $s=(2+w)/(1-w)\ne1$. Then $\zeta(s)\ne0$.
+\end{theorem}
+Finite Cauchy--Schwarz and geometric summation, followed by the limit, give $|A|^2\le(87/1000)/(1-|w|^2)$. For $0\le r\le7/10$, $(87/1000)(1+2r)^2<1-r^2$, hence $|(1+2w)A|<1$. The corresponding disk in the $s$-plane is $|(s-2)/(s+1)|\le7/10$; the nonvanishing statement excludes the pole at $1$. The disk itself contains that pole and is a bounded region, not the entire critical half-plane. The formal theorem \path{zeta_cayley_radius_conditional} takes the identity, convergence and energy bounds as hypotheses. The proof above supplies those inputs on paper; the end-to-end Lean derivation from zeta's arithmetic remains open. No new record zero-free region or priority is claimed.
+
+A small Hardy-space norm cannot alone exclude all interior zeros: for $0<r<1$, $1-(1-r^2)w/[r(1-rw)]$ vanishes at $w=r$ while its squared $H^2$ distance from $1$ is $(1-r^2)/r^2\to0$. Additional arithmetic structure is needed to approach the entire unit disk.
+
+\section{Verification, limitations and reproducibility}
+The audited code revision is \path{2f04c60b353f3835383e423224853b3f2e3b5436}. GitHub Actions runs \href{https://github.com/lijujames311/EuclideanVR/actions/runs/46212731980}{17} and \href{https://github.com/lijujames311/EuclideanVR/actions/runs/46212734037}{18} succeeded. Run 18 reports 8,944 Lake jobs and ``PASS: 103 expected declarations audited; standard foundations only.'' The count includes selected definitions and theorems, not 103 independent mathematical discoveries. All reported dependencies are subsets of \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorryAx} dependency or build error was reported. Nineteen linter warnings were present, including unused bindings and redundant tactics. The build uses the pinned Lean 4.34.0 and Mathlib v4.34.0 cache. It is not a full separately implemented kernel replay.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.43\linewidth}p{.48\linewidth}@{}}\toprule
+Certified code scope & Boundary \\ \midrule
+Finite and bounded-degree graph realizations; inertia & No global embedding optimality or unbounded-degree theorem \\
+Finite Gram and Hodge identities; exterior duality & No independent arithmetic differential or infinite Hodge theorem \\
+Reflected moment and scalar controls & Full analytic correspondence and negative-index exclusion remain outside Lean \\
+Exact synthetic 2/4-dimensional controls & Not tests of actual Dirichlet zeros \\
+Laguerre energy-to-radius transfer & Arithmetic identity and energy inputs are hypotheses \\\bottomrule
+\end{tabular}
+\end{center}
+The separate supplied Dirichlet/TauCeti files are not dependencies of this package. Their source includes theta/Mellin analysis, P\'olya--Vinogradov bounds, entire-function logarithmic-derivative residues, zero symmetry, growth and zero-free-region estimates, Landau and Tauberian arguments, primes in progressions, and quadratic-twist zero-density and existence results. The exact local pole-residue result is a natural analytic interface to the reflected moment expansion; neither symmetry, a restricted zero-free region nor the existence of suitable twists implies all-character nonvanishing. No kernel certification or redistribution of that separate project is implied. RH and GRH remain unresolved by this work; no proof, disproof, or independent self-adjoint realization of their zeros is claimed. Novelty of particular normalizations and formal developments requires external scholarly comparison.
+
+\paragraph{Reproduction.} At the pinned source revision, install the toolchain and run:
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean AxiomAudit.lean > integrated-axioms.log 2>&1
+python3 scripts/audit_integrated.py integrated-axioms.log
+\end{verbatim}
+The complete declaration list is \path{AxiomAudit.lean}; the audit script fails on missing expected names and unexpected axiom dependencies. The manifest pins the dependency revisions. The source repository is \url{https://github.com/lijujames311/EuclideanVR}; it is private during preparation and intended for public release after archival deposit. The versioned deposit must contain the matching source snapshot and license. No DOI or public availability is asserted before deposit.
+
+\section*{Conclusion}
+The formal development shows both the constructive power and the limits of Euclidean geometry. Positive forms admit concrete realizations; signed forms retain information about negative directions; exact counterexamples rule out shortcuts from symmetry and finite positivity. The path to further arithmetic results must establish the missing analytic and positivity hypotheses independently. The value of the present framework is that its precise certificates and obstructions can be inspected, reproduced and challenged.
+
+\section*{Acknowledgements and AI disclosure}
+The author acknowledges the Lean and Mathlib communities. ChatGPT (OpenAI, GPT-6.2) assisted with mathematical exploration, Lean code drafting and debugging, adversarial review, and manuscript preparation during November 2026. AI assistance is disclosed as a tool contribution, not authorship or independent peer review. The human author is responsible for the final scientific claims, verification and publication decisions. No funding or competing-interest declaration has been supplied; these should be completed by the author as required by a venue.
+\begin{thebibliography}{9}\small
+\bibitem{cvet} D. Z. Cvetkovi\'c, Chromatic number and the spectrum of a graph, \emph{Publ. Inst. Math. (Beograd)} 14(28), 25--38 (1971).
+\bibitem{roy} A. Roy, Minimal Euclidean representations of graphs, \emph{Discrete Mathematics} 310, 727--733 (2010). \url{https://doi.org/10.1016/j.disc.2009.09.005}.
+\bibitem{lag99} J. C. Lagarias, On a positivity property of the Riemann $\xi$-function, \emph{Acta Arithmetica} 89, 217--234 (1999). \url{https://doi.org/10.4064/aa-89-3-217-234}.
+\bibitem{lag07} J. C. Lagarias, Li coefficients for automorphic $L$-functions, \emph{Annales de l'Institut Fourier} 57, 1689--1740 (2007). \url{https://doi.org/10.5802/AIF.2311}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Chapter 18, Table 18.3.1 and Section 18.12; Chapter 25. \url{https://dlmf.nist.gov/}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language (2021). \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+\bibitem{mathlib} The Mathlib Community, Mathlib v4.34.0. \url{https://github.com/leanprover-community/mathlib4/tree/v4.34.0}.
+\end{thebibliography}
+\end{document}
