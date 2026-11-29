@@ -1,32 +1,34 @@
-name: Publication kernel verification
+name: Integrated Euclidean arithmetic Hodge verification
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     defaults:
       run:
+        shell: bash
         working-directory: EuclideanVR
     steps:
-      - uses: actions/checkout@v4
-      - name: Install elan
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean toolchain
         run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch pinned dependencies
-        run: lake exe cache get
-      - name: Fresh project build
-        run: lake build
-      - name: Audit declarations
+      - name: Pinned dependency cache
         run: |
-          lake env lean AxiomAudit.lean > integrated-axioms.log 2>&1
+          lean --version
+          lake exe cache get
+      - name: Clean integrated kernel build
+        run: lake build
+      - name: 103-declaration dependency audit
+        run: |
+          set -euo pipefail
+          lake env lean AxiomAudit.lean 2>&1 | tee integrated-axioms.log
           python3 scripts/audit_integrated.py integrated-axioms.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: publication-axiom-audit
-          path: EuclideanVR/integrated-axioms.log
