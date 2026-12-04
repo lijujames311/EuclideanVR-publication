@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 Liju James (ORCID 0009-0000-2122-305X).
+Released under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+Official license text: https://www.gnu.org/licenses/agpl-3.0.html
+Authors: Liju James
+SPDX-License-Identifier: AGPL-3.0-or-later
+-/
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
