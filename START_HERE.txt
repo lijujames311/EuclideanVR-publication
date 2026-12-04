@@ -1,14 +1,15 @@
-EuclideanVR v1.0.0 — published release
+EuclideanVR v1.1.0 — published release
 
 Published on Zenodo — preprint and Lean source together in ONE record:
 - Concept DOI (all versions): 10.5281/zenodo.24646024
-- This version (1.0.0): 10.5281/zenodo.24648249
+- This version (1.1.0): 10.5281/zenodo.24648249
 - Record: https://zenodo.org/records/24648249
 
 1. Read README.md first. It states the research scope, what is in this package, and how to reproduce the verification.
-2. Read manuscript.pdf. This is the revised preprint PDF (release v1.0.0, 28 November 2026).
+2. Read manuscript.pdf. This is the revised preprint PDF (release v1.1.0, 2 December 2026).
 3. The Lean 4 source is in the EuclideanVR/ folder. It is the audited source, as plain files; no companion source is included.
 4. SHA256SUMS verifies every file in this package.
 5. The same manuscript PDF is on Academia.edu; the Zenodo DOI above is the canonical record link.
 
 Status: published release. DOI assigned (see above). RH and GRH remain unresolved. The source was verified in GitHub CI, not rebuilt locally for this package.
+Companion Laguerre foundation (separate repository) adds 2 kernel-audited declarations: finite Dirichlet mean-square invariance and arbitrary finite-section obstruction (Proposition 6.3).

@@ -25,7 +25,7 @@ These results delimit, rather than resolve, the Riemann and generalized Riemann 
 
 ## What is in this repository
 
-- `manuscript.pdf` / `manuscript.tex` — the preprint (9 pages, release v1.0.0, 28 November 2026).
+- `manuscript.pdf` / `manuscript.tex` — the preprint (10 pages, release v1.1.0, 2 December 2026).
 - `EuclideanVR/` — the audited Lean 4 / Mathlib source (21 Lean files: 5 root, 16 in `Research/`), plus `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and `scripts/audit_integrated.py`.
 - `RELEASE_PUBLICATION.md` — release notes and verification record.
 - `START_HERE.txt` — reading guide for reviewers.
@@ -49,7 +49,8 @@ python3 scripts/audit_integrated.py integrated-axioms.log
 
 - Certified source: `2f04c60b353f3835383e423224853b3f2e3b5436`.
 - Lean / Mathlib v4.34.0.
-- Two successful GitHub CI runs built the project and audited **103 named declarations**, with standard foundations only. Verification run: https://github.com/lijujames311/EuclideanVR/actions/runs/46212734037
+- Two successful GitHub CI runs built the original EuclideanVR project and audited **103 named declarations**, with standard foundations only. Verification run: https://github.com/lijujames311/EuclideanVR/actions/runs/46212734037
+- The companion Laguerre foundation adds **2 kernel-audited declarations**: `finite_dirichlet_mean_square_const` and `ExactFalsification.prop_6_3_combined_witness`, giving **105 declarations in the combined publication inventory**.
 - Zero `sorry` / `admit` / `native_decide` / `axiom`. 19 linter warnings.
 - The companion Hecke results are separately audited and referenced only; no companion source is distributed here.
 

@@ -1,4 +1,6 @@
 import GraphFormalizations
+import FiniteDirichletMeanSquare
+import Research.ArbitraryFiniteSectionObstruction
 
 #check EuclideanVR.exists_euclidean_points_with_threshold
 #check EuclideanVR.squared_distance_threshold_max_margin
@@ -126,3 +128,5 @@ import GraphFormalizations
 #print axioms EuclideanVR.Research.laguerre_radius_nonzero
 #print axioms EuclideanVR.Research.laguerre_radius_from_partial_sums
 #print axioms EuclideanVR.Research.zeta_cayley_radius_conditional
+#print axioms finite_dirichlet_mean_square_const
+#print axioms ExactFalsification.prop_6_3_combined_witness

@@ -2,7 +2,7 @@
 import pathlib,re,sys
 root=pathlib.Path(__file__).resolve().parents[1]
 expected=set(re.findall(r'^#print axioms (\S+)$',(root/'AxiomAudit.lean').read_text(),re.M))
-assert len(expected)==103, expected
+assert len(expected)==105, expected
 log=pathlib.Path(sys.argv[1]).read_text()
 allowed={'propext','Classical.choice','Quot.sound'}
 seen=set()
